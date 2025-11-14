@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Fire Crafland Map Editor</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">CF</div>
+      <div>
+        <h1>Free Fire Crafland Map Editor</h1>
+        <p class="lead">Koi bhi crafland map (.map JSON) upload karke edit, preview aur export karein.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left Side -->
+      <aside class="panel">
+        <div class="uploader" id="dropZone">
+          <p style="margin:0;font-weight:600">Drag & drop ya click kar ke map upload karein</p>
+          <p class="small">.map ya .json file (simple JSON format)</p>
+          <input id="fileInput" type="file" accept=".map,.json,application/json" />
+          <div><button id="pickBtn" class="btn">Upload Map</button></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <strong>Uploaded maps</strong>
+          <div class="map-list" id="mapList"></div>
+        </div>
+
+        <details style="margin-top:12px;color:var(--muted)">
+          <summary style="cursor:pointer">Sample map format (click)</summary>
+<pre>{
+  "name": "My Map",
+  "width": 16,
+  "height": 12,
+  "tiles": [0,1,0,2,...],
+  "metadata": {
+    "spawnPoints": [{"x":2,"y":3}],
+    "description":"Short text"
+  }
+}</pre>
+        </details>
+      </aside>
+
+      <!-- Right Side -->
+      <main class="panel">
+        <div class="editor">
+
+          <div class="row">
+            <div>
+              <label>Map Name</label>
+              <input id="mapName" type="text" placeholder="Select or upload a map" />
+            </div>
+            <div class="size-box">
+              <label>Grid Size</label>
+              <div class="row">
+                <input id="mapW" type="text" placeholder="width" />
+                <input id="mapH" type="text" placeholder="height" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label>Description / Metadata (JSON)</label>
+            <textarea id="metaBox" placeholder='{"spawnPoints":[{"x":1,"y":1}],"description":"..."}'></textarea>
+          </div>
+
+          <div class="preview">
+            <div class="row space-between">
+              <strong>Map Preview</strong>
+              <div class="controls">
+                <button id="zoomIn" class="btn smallish">Zoom +</button>
+                <button id="zoomOut" class="btn smallish">Zoom −</button>
+                <button id="exportBtn" class="btn">Export .map</button>
+                <button id="clearBtn" class="btn ghost">Clear</button>
+              </div>
+            </div>
+
+            <canvas id="mapCanvas"></canvas>
+            <div class="small">Preview me tile par click karke tile type badal sakte hain (0–1–2)</div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <div>Made for Free Fire Crafland users • Offline editor</div>
+    </footer>
+  </div>
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+</body>
+</html>
